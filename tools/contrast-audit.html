@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>ds-button contrast audit</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 1.5rem;
+        background: #111;
+        color: #eee;
+        font: 13px/1.5 ui-monospace, monospace;
+      }
+      #stage {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+      }
+      pre {
+        white-space: pre-wrap;
+      }
+      .pass {
+        color: #63d62e;
+      }
+      .fail {
+        color: #ff6b6b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ds-button contrast audit</h1>
+    <p>
+      Measures <em>rendered</em> colours out of the shadow root — not the source
+      tokens — composites any alpha over the real surface, and checks every
+      variant × tone × state pair against WCAG&nbsp;AA (4.5:1 for the label,
+      3:1 for the focus ring).
+    </p>
+    <div id="stage"></div>
+    <pre id="out">running…</pre>
+
+    <script type="module">
+      import '../src/styles/tokens.css';
+      import '../src/index.ts';
+
+      const VARIANTS = ['fill', 'soft', 'outline', 'ghost'];
+      const TONES = ['primary', 'pulse', 'success', 'danger', 'neutral'];
+      const STATES = [
+        ['default', undefined],
+        ['hover', 'hover'],
+        ['press', 'active'],
+        ['focus', 'focus'],
+      ];
+      const THEMES = ['dark', 'light'];
+
+      const TEXT_MIN = 4.5;
+      const RING_MIN = 3.0;
+
+      /*
+       * Chrome reports a computed color-mix() as `oklab(...)` or
+       * `color(srgb ...)`, not `rgb()`. Rather than parse every CSS colour
+       * syntax by hand, paint the value and read the pixel back — the browser
+       * does the conversion, so this stays correct as new colour spaces land.
+       */
+      const ctx = document.createElement('canvas').getContext('2d', {
+        willReadFrequently: true,
+      });
+      const parse = (css) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = '#000';
+        ctx.fillStyle = css; // ignored if `css` is unparseable
+        ctx.fillRect(0, 0, 1, 1);
+        const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+        return { r, g, b, a: a / 255 };
+      };
+      const over = (fg, bg) => ({
+        r: fg.r * fg.a + bg.r * (1 - fg.a),
+        g: fg.g * fg.a + bg.g * (1 - fg.a),
+        b: fg.b * fg.a + bg.b * (1 - fg.a),
+        a: 1,
+      });
+      const lum = ({ r, g, b }) => {
+        const f = (v) => {
+          v /= 255;
+          return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const ratio = (x, y) => {
+        const a = lum(x), b = lum(y);
+        const [hi, lo] = a > b ? [a, b] : [b, a];
+        return (hi + 0.05) / (lo + 0.05);
+      };
+      const hex = ({ r, g, b }) =>
+        '#' + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+
+      const stage = document.getElementById('stage');
+      const rows = [];
+      let failures = 0;
+
+      for (const theme of THEMES) {
+        document.documentElement.setAttribute('data-theme', theme);
+
+        // The surface a real button sits on comes from the theme, not from this
+        // page's own background. Read it from the live token.
+        const surface = parse(
+          getComputedStyle(document.documentElement).getPropertyValue('--ds-surface').trim(),
+        );
+
+        for (const variant of VARIANTS) {
+          for (const tone of TONES) {
+            for (const [stateName, preview] of STATES) {
+              const el = document.createElement('ds-button');
+              el.variant = variant;
+              el.tone = tone;
+              el.textContent = 'Text';
+              if (preview) el.setAttribute('preview-state', preview);
+              stage.appendChild(el);
+              await el.updateComplete;
+
+              const base = el.shadowRoot.querySelector('.base');
+              const cs = getComputedStyle(base);
+
+              const bg = over(parse(cs.backgroundColor), surface);
+              const fg = over(parse(cs.color), bg);
+              const textRatio = ratio(fg, bg);
+
+              let ringRatio = null;
+              if (stateName === 'focus') {
+                const ring = over(parse(cs.outlineColor), surface);
+                ringRatio = ratio(ring, surface);
+              }
+
+              const textOk = textRatio >= TEXT_MIN;
+              const ringOk = ringRatio === null || ringRatio >= RING_MIN;
+              if (!textOk || !ringOk) failures++;
+
+              rows.push({
+                theme, variant, tone, state: stateName,
+                bg: hex(bg), fg: hex(fg),
+                text: textRatio, ring: ringRatio,
+                ok: textOk && ringOk,
+              });
+              el.remove();
+            }
+          }
+        }
+      }
+
+      document.documentElement.setAttribute('data-theme', 'dark');
+
+      const f = (n) => n.toFixed(2).padStart(6);
+      const lines = rows.map(
+        (r) =>
+          `${r.ok ? 'PASS' : 'FAIL'}  ${r.theme.padEnd(5)} ${r.variant.padEnd(7)} ` +
+          `${r.tone.padEnd(7)} ${r.state.padEnd(7)} bg ${r.bg} fg ${r.fg} ` +
+          `text ${f(r.text)}${r.ring === null ? '' : `  ring ${f(r.ring)}`}`,
+      );
+
+      const worst = rows.reduce((m, r) => Math.min(m, r.text), Infinity);
+      const summary =
+        `\nchecked ${rows.length} combinations across ${THEMES.length} themes\n` +
+        `failures: ${failures}\n` +
+        `tightest label contrast: ${worst.toFixed(2)}:1\n` +
+        `RESULT: ${failures === 0 ? 'ALL PASS' : 'FAILURES PRESENT'}\n`;
+
+      document.getElementById('out').textContent = lines.join('\n') + '\n' + summary;
+      document.title = failures === 0 ? 'AUDIT-PASS' : `AUDIT-FAIL-${failures}`;
+    </script>
+  </body>
+</html>

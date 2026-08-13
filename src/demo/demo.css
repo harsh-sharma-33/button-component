@@ -1,0 +1,416 @@
+/* =============================================================================
+   Styles for the demo page only. Nothing here is part of the component.
+   ============================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 6rem;
+  background: var(--ds-surface);
+  color: var(--ds-on-surface);
+  font-family: var(--ds-font-family);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.wrap {
+  max-inline-size: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* ── Page header ─────────────────────────────────────────────────────────── */
+.masthead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--ds-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--ds-border-subtle);
+}
+
+.masthead__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.875rem;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.masthead h1 span {
+  color: var(--ds-on-surface-muted);
+  font-weight: 400;
+}
+
+.masthead__spacer {
+  flex: 1 1 auto;
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+section {
+  scroll-margin-block-start: 5rem;
+  padding-block-start: 3.5rem;
+}
+
+h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.4rem;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.lede {
+  margin: 0 0 1.75rem;
+  max-inline-size: 62ch;
+  color: var(--ds-on-surface-muted);
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 12px;
+  background: var(--ds-surface-raised);
+}
+
+.card + .card {
+  margin-block-start: 1rem;
+}
+
+/* ── Specimen rows ───────────────────────────────────────────────────────── */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.row + h3 {
+  margin-block-start: 2rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.specimen {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.specimen__label {
+  color: var(--ds-on-surface-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── The tone × state matrix ─────────────────────────────────────────────── */
+.matrix {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.matrix caption {
+  margin-block-end: 0.9rem;
+  color: var(--ds-on-surface);
+  font-weight: 700;
+  text-align: start;
+}
+
+.matrix th {
+  padding: 0 0.75rem 0.6rem 0;
+  color: var(--ds-on-surface-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.matrix tbody th {
+  padding-inline-end: 1.25rem;
+  padding-block: 0.45rem;
+}
+
+.matrix td {
+  padding: 0.45rem 0.75rem 0.45rem 0;
+}
+
+.matrix__scroll {
+  overflow-x: auto;
+}
+
+/* ── Controls ────────────────────────────────────────────────────────────── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  margin-block-end: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 10px;
+  background: var(--ds-surface-raised);
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+}
+
+.field > span {
+  color: var(--ds-on-surface-muted);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.field select,
+.field input[type='text'] {
+  min-inline-size: 9rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 6px;
+  background: var(--ds-surface);
+  color: var(--ds-on-surface);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.field select:focus-visible,
+.field input:focus-visible {
+  outline: 2px solid var(--ds-color-primary);
+  outline-offset: 1px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0.35rem 1rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+/* ── Code ────────────────────────────────────────────────────────────────── */
+pre,
+code {
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
+}
+
+pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ds-on-surface) 7%, transparent);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.38em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ds-on-surface) 10%, transparent);
+  font-size: 0.88em;
+}
+
+.snippet {
+  display: grid;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .snippet {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.snippet__preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 100%;
+  padding: 1.1rem;
+  border: 1px dashed var(--ds-border-subtle);
+  border-radius: 8px;
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
+.api {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.api th,
+.api td {
+  padding: 0.5rem 0.85rem 0.5rem 0;
+  border-block-end: 1px solid var(--ds-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+
+.api th {
+  color: var(--ds-on-surface-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.api td:first-child {
+  white-space: nowrap;
+}
+
+.api code {
+  white-space: nowrap;
+}
+
+.api__scroll {
+  overflow-x: auto;
+}
+
+/* ── Themed showcase panels ──────────────────────────────────────────────── */
+.panel {
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+/* Re-theming by nothing more than setting tokens on an ancestor. */
+.panel--brand {
+  --ds-color-primary: #6d28d9;
+  --ds-color-primary-contrast: #ffffff;
+  background: color-mix(in srgb, #6d28d9 14%, transparent);
+  border: 1px solid color-mix(in srgb, #6d28d9 40%, transparent);
+}
+
+.panel--terminal {
+  --ds-button-font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --ds-button-font-weight: 400;
+  --ds-button-radius: 0px;
+  --ds-button-letter-spacing: 0.08em;
+  --ds-color-primary: #14f195;
+  --ds-color-primary-contrast: #04140c;
+  background: #04140c;
+  border: 1px solid #14f19555;
+}
+
+.panel--soft-ui {
+  --ds-button-radius: 999px;
+  --ds-button-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.45);
+  --ds-button-min-height: 3rem;
+  --ds-button-padding-inline: 1.6rem;
+  background: linear-gradient(135deg, #1f2937, #111827);
+  border: 1px solid #ffffff1a;
+}
+
+/* The ::part() escape hatch — for the rare thing the token API does not model.
+   Reaches into the shadow root without the component exposing a token for it. */
+ds-button.gradient::part(base) {
+  background-image: linear-gradient(135deg, #f472b6, #8b5cf6);
+  border: none;
+}
+
+ds-button.gradient::part(base):hover {
+  background-image: linear-gradient(135deg, #f9a8d4, #a78bfa);
+}
+
+.note {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid var(--ds-color-primary);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--ds-color-primary) 12%, transparent);
+  font-size: 0.88rem;
+}
+
+.note strong {
+  font-weight: 700;
+}
+
+/* ── A toolbar sample ────────────────────────────────────────────────────── */
+.toolbar {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 8px;
+  background: var(--ds-surface);
+}
+
+.log {
+  margin-block-start: 0.75rem;
+  color: var(--ds-on-surface-muted);
+  font-size: 0.82rem;
+  min-block-size: 1.6em;
+}
+
+.demo-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.demo-form input[type='text'] {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 6px;
+  background: var(--ds-surface);
+  color: var(--ds-on-surface);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.demo-form input:focus-visible {
+  outline: 2px solid var(--ds-color-primary);
+  outline-offset: 1px;
+}
+
+/* Skip link, so keyboard users can bypass the sticky masthead. */
+.skip {
+  position: absolute;
+  inset-block-start: -3rem;
+  inset-inline-start: 1rem;
+  z-index: 20;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0 0 6px 6px;
+  background: var(--ds-color-primary);
+  color: var(--ds-color-primary-contrast);
+  text-decoration: none;
+  transition: inset-block-start 150ms ease;
+}
+
+.skip:focus {
+  inset-block-start: 0;
+}

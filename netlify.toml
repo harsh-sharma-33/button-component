@@ -1,0 +1,21 @@
+# Netlify deployment for the demo / documentation site.
+# The distributable library (dist/lib) is not part of this deploy.
+
+[build]
+  command = "npm run build"
+  publish = "dist/demo"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Vite fingerprints everything in /assets, so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The entry document must never be cached, or a deploy would not take effect.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

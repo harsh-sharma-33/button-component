@@ -1,0 +1,15 @@
+{
+  "//": "Emits .d.ts for the published library. The demo and tooling are excluded — they are not part of the package.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true,
+    "declarationDir": "dist/lib",
+    "rootDir": "src",
+    "allowImportingTsExtensions": false
+  },
+  "include": ["src"],
+  "exclude": ["src/demo"]
+}
