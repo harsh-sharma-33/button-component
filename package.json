@@ -29,6 +29,7 @@
     "dev": "vite",
     "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && npm run build:css",
     "build:css": "sass src/components/button/ds-button.scss dist/ds-button.css --no-source-map --style=compressed",
+    "build:site": "vite build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
