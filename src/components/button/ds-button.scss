@@ -1,237 +1,104 @@
 @use "sass:color";
 @use "sass:list";
 @use "sass:map";
-@use "sass:math";
 
-// ── Tokens ──────────────────────────────────────────────────
 $tones: (
-  primary: (
-    #0069ad,
-    #ffffff,
-  ),
-  pulse: (
-    #f59300,
-    #0b1220,
-  ),
-  success: (
-    #63d62e,
-    #0b1220,
-  ),
-  danger: (
-    #cc002f,
-    #ffffff,
-  ),
-  neutral: (
-    #1f2937,
-    #ffffff,
-  ),
+  primary: (#0069ad, #fff),
+  pulse: (#f59300, #0b1220),
+  success: (#63d62e, #0b1220),
+  danger: (#cc002f, #fff),
+  neutral: (#1f2937, #fff),
 );
 
 $sizes: (
-  small: (
-    min-height: 28px,
-    padding: 2px 10px,
-    font-size: 0.75rem,
-    radius: 3px,
-    gap: 6px,
-  ),
-  medium: (
-    min-height: 36px,
-    padding: 4px 14px,
-    font-size: 0.875rem,
-    radius: 5px,
-    gap: 8px,
-  ),
-  large: (
-    min-height: 44px,
-    padding: 6px 20px,
-    font-size: 1rem,
-    radius: 8px,
-    gap: 10px,
-  ),
+  small: (28px, 2px 10px, 0.75rem, 3px, 6px),
+  medium: (36px, 4px 14px, 0.875rem, 5px, 8px),
+  large: (44px, 6px 20px, 1rem, 8px, 10px),
 );
 
-// ── Host element ───────────────────────────────────────────
-ds-button {
-  display: inline-block;
-}
+ds-button { display: inline-block; }
 
-// ── Block ───────────────────────────────────────────────────
 .ds-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border: 1px solid transparent;
-  font-family: "Gudea", ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
   cursor: pointer;
   text-decoration: none;
-  transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease,
-    transform 140ms ease,
-    opacity 140ms ease;
+  transition: background 140ms, border-color 140ms, opacity 140ms;
   outline: none;
-  position: relative;
 
-  // ── Elements ──────────────────────────────────────────────
-  &__icon {
-    flex-shrink: 0;
-    font-size: 1em;
-  }
-
-  &__label {
-    white-space: nowrap;
-  }
-
-  &__spinner {
-    width: 1em;
-    height: 1em;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-    animation: ds-spin 600ms linear infinite;
-  }
-
-  // ── Size modifiers ────────────────────────────────────────
   @each $name, $vals in $sizes {
     &_is-size-#{$name} {
-      min-height: map.get($vals, min-height);
-      padding: map.get($vals, padding);
-      font-size: map.get($vals, font-size);
-      border-radius: map.get($vals, radius);
-      gap: map.get($vals, gap);
+      min-height: list.nth($vals, 1);
+      padding: list.nth($vals, 2);
+      font-size: list.nth($vals, 3);
+      border-radius: list.nth($vals, 4);
+      gap: list.nth($vals, 5);
     }
   }
 
-  // ── Shape modifiers ───────────────────────────────────────
-  &_is-shape-square {
-    border-radius: 0;
-  }
-  &_is-shape-pill,
-  &_is-shape-circle {
-    border-radius: 999px;
-  }
-  &_is-shape-circle {
-    aspect-ratio: 1;
-  }
+  &_is-shape-square { border-radius: 0; }
+  &_is-shape-pill, &_is-shape-circle { border-radius: 999px; }
+  &_is-shape-circle { aspect-ratio: 1; }
 
-  // ── Variant × Tone ────────────────────────────────────────
-  @each $tone-name, $pair in $tones {
-    $bg: list.nth($pair, 1);
-    $fg: list.nth($pair, 2);
-    $hover: color.mix(white, $bg, 12%);
-    $active: color.mix(black, $bg, 16%);
+  &_is-disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  &_is-loading { pointer-events: none; }
+  &_is-full-width { width: 100%; }
+  &_is-icon-only { aspect-ratio: 1; padding: 0; }
 
-    // Fill
-    &_is-variant-fill#{&}_is-tone-#{$tone-name} {
-      background: $bg;
-      color: $fg;
-      border-color: $bg;
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
 
-      &:hover:not([disabled]) {
-        background: $hover;
-        border-color: $hover;
-      }
-      &:active:not([disabled]) {
-        background: $active;
-        border-color: $active;
-        transform: scale(0.97);
-      }
-    }
-
-    // Soft
-    &_is-variant-soft#{&}_is-tone-#{$tone-name} {
-      background: rgba($bg, 0.14);
-      color: $bg;
-      border-color: transparent;
-
-      &:hover:not([disabled]) {
-        background: rgba($bg, 0.22);
-      }
-      &:active:not([disabled]) {
-        background: rgba($bg, 0.3);
-        transform: scale(0.97);
-      }
-    }
-
-    // Outline
-    &_is-variant-outline#{&}_is-tone-#{$tone-name} {
-      background: transparent;
-      color: $bg;
-      border-color: $bg;
-
-      &:hover:not([disabled]) {
-        background: rgba($bg, 0.12);
-      }
-      &:active:not([disabled]) {
-        background: rgba($bg, 0.2);
-        transform: scale(0.97);
-      }
-    }
-
-    // Ghost
-    &_is-variant-ghost#{&}_is-tone-#{$tone-name} {
-      background: transparent;
-      color: $bg;
-      border-color: transparent;
-
-      &:hover:not([disabled]) {
-        background: rgba($bg, 0.12);
-      }
-      &:active:not([disabled]) {
-        background: rgba($bg, 0.2);
-        transform: scale(0.97);
-      }
-    }
-  }
-
-  // ── State modifiers ───────────────────────────────────────
-  &_is-disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  &_is-loading {
-    pointer-events: none;
-  }
-
-  &_is-full-width {
-    width: 100%;
-  }
-
-  &_is-icon-only {
-    aspect-ratio: 1;
-    padding: 0;
-  }
-
-  // ── Focus ring ────────────────────────────────────────────
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
+// Tones — set custom props
+@each $name, $pair in $tones {
+  .ds-button_is-tone-#{$name} {
+    --_bg: #{list.nth($pair, 1)};
+    --_fg: #{list.nth($pair, 2)};
+    --_hover: #{color.mix(white, list.nth($pair, 1), 12%)};
+    --_active: #{color.mix(black, list.nth($pair, 1), 16%)};
   }
 }
 
-// ── Screen-reader only ────────────────────────────────────────
+// Variants — reference custom props
+.ds-button_is-variant-fill {
+  background: var(--_bg); color: var(--_fg); border-color: var(--_bg);
+  &:hover:not([disabled]) { background: var(--_hover); border-color: var(--_hover); }
+  &:active:not([disabled]) { background: var(--_active); border-color: var(--_active); }
+}
+
+.ds-button_is-variant-soft {
+  background: color-mix(in srgb, var(--_bg) 14%, transparent); color: var(--_bg);
+  &:hover:not([disabled]) { background: color-mix(in srgb, var(--_bg) 22%, transparent); }
+  &:active:not([disabled]) { background: color-mix(in srgb, var(--_bg) 30%, transparent); }
+}
+
+.ds-button_is-variant-outline {
+  background: transparent; color: var(--_bg); border-color: var(--_bg);
+  &:hover:not([disabled]) { background: color-mix(in srgb, var(--_bg) 12%, transparent); }
+  &:active:not([disabled]) { background: color-mix(in srgb, var(--_bg) 20%, transparent); }
+}
+
+.ds-button_is-variant-ghost {
+  background: transparent; color: var(--_bg);
+  &:hover:not([disabled]) { background: color-mix(in srgb, var(--_bg) 12%, transparent); }
+  &:active:not([disabled]) { background: color-mix(in srgb, var(--_bg) 20%, transparent); }
+}
+
+// Spinner
+.ds-button__spinner {
+  width: 1em; height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ds-spin 600ms linear infinite;
+}
+
 .ds-button__sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  position: absolute; width: 1px; height: 1px;
+  clip-path: inset(50%); overflow: hidden;
 }
 
-@keyframes ds-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+@keyframes ds-spin { to { transform: rotate(360deg); } }
