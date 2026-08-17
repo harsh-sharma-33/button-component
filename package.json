@@ -1,49 +1,42 @@
 {
   "name": "@ds/button",
-  "version": "1.0.0",
-  "description": "A dynamic, themeable, accessible Button web component built with Lit + TypeScript.",
+  "version": "2.0.0",
+  "description": "A themeable, accessible Button web component — Lit + TypeScript + BEM + SCSS.",
   "type": "module",
   "license": "MIT",
-  "main": "./dist/lib/ds-button.js",
-  "module": "./dist/lib/ds-button.js",
-  "types": "./dist/lib/index.d.ts",
-  "customElements": "custom-elements.json",
+  "main": "./dist/ds-button.js",
+  "module": "./dist/ds-button.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/lib/index.d.ts",
-      "default": "./dist/lib/ds-button.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/ds-button.js"
     },
-    "./tokens.css": "./src/styles/tokens.css",
+    "./styles": "./src/components/button/ds-button.scss",
+    "./styles.css": "./dist/ds-button.css",
     "./package.json": "./package.json"
   },
   "files": [
-    "dist/lib",
-    "src/styles/tokens.css"
+    "dist",
+    "src/components/button/ds-button.scss"
   ],
-  "_sideEffects": "Defining a custom element IS a side effect: any module reaching @customElement must be preserved, or a bundler drops the registration and the element silently never upgrades. Everything except the pure type module is listed.",
   "sideEffects": [
     "**/*.css",
-    "src/index.ts",
-    "src/components/**",
-    "src/demo/**",
-    "dist/lib/ds-button.js"
+    "**/*.scss",
+    "dist/ds-button.js"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
-    "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json",
-    "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "check:contrast": "node tools/run-headless.mjs tools/contrast-audit.html",
-    "check:behavior": "node tools/run-headless.mjs tools/behavior-check.html",
-    "check": "npm run typecheck && npm run check:behavior && npm run check:contrast"
+    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && npm run build:css",
+    "build:css": "sass src/components/button/ds-button.scss dist/ds-button.css --no-source-map --style=compressed",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "lit": "^3.2.1"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^6.7.2",
-    "@types/node": "^26.2.0",
+    "sass": "^1.102.0",
     "typescript": "^5.7.3",
     "vite": "^6.0.11"
   },

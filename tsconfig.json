@@ -26,5 +26,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "plugins", "tools", "vite.config.ts", "vite.lib.config.ts"]
+  "include": ["src", "vite.config.ts", "vite.lib.config.ts"]
 }

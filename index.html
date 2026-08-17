@@ -1,663 +1,921 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ds-button — a themeable button component</title>
-    <meta
-      name="description"
-      content="A dynamic, reusable button web component built with Lit and TypeScript."
-    />
-
-    <!-- Gudea, the design system's typeface. -->
+    <title>ds-button — Component Showcase</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Gudea:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Gudea:wght@400;700&display=swap"
       rel="stylesheet"
     />
-
-    <script type="module" src="/src/demo/main.ts"></script>
+    <script type="module" src="/src/main.ts"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Gudea", sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 2rem;
+      }
+      button.harsh.ds-button {
+        background-color: #f87171;
+        color: white;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 0.25rem;
+      }
+      h1 small {
+        font-weight: 400;
+        color: #64748b;
+        font-size: 0.875rem;
+      }
+      h2 {
+        font-size: 1rem;
+        margin: 2.5rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #1e293b;
+        color: #94a3b8;
+      }
+      h3 {
+        margin: 1.5rem 0 0.75rem;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #64748b;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 80px repeat(5, 1fr);
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .grid-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+      }
+      .row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .section {
+        background: #1e293b;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      .event-log {
+        font-size: 0.8rem;
+        color: #64748b;
+        min-height: 1.2em;
+      }
+    </style>
   </head>
-
   <body>
-    <a class="skip" href="#content">Skip to content</a>
+    <h1>ds-button <small>Component Showcase</small></h1>
 
-    <header class="masthead">
-      <div class="wrap masthead__inner">
-        <h1>&lt;ds-button&gt; <span>· Lit + TypeScript design-system button</span></h1>
-        <div class="masthead__spacer"></div>
+    <!-- ═══════════════════════════════════════════════════════════
+         VARIANT × TONE MATRIX
+    ════════════════════════════════════════════════════════════ -->
+    <h2>Variants × Tones</h2>
+
+    <div class="section">
+      <h3>Fill</h3>
+      <div class="grid">
+        <span class="grid-label">Primary</span>
+        <ds-button variant="fill" tone="primary" text="Default"></ds-button>
         <ds-button
-          id="theme-toggle"
+          variant="fill"
+          tone="primary"
+          text="Icon"
+          icon="fa-solid fa-star"
+          ds-hover="handleHover"
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="primary"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="primary"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="primary"
+          icon="fa-solid fa-plus"
+          icon-only
+          label="Add"
+        ></ds-button>
+
+        <span class="grid-label">Pulse</span>
+        <ds-button variant="fill" tone="pulse" text="Default"></ds-button>
+        <ds-button
+          variant="fill"
+          tone="pulse"
+          text="Icon"
+          icon="fa-solid fa-bolt"
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="pulse"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="pulse"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="pulse"
+          icon="fa-solid fa-bolt"
+          icon-only
+          label="Flash"
+        ></ds-button>
+
+        <span class="grid-label">Success</span>
+        <ds-button variant="fill" tone="success" text="Default"></ds-button>
+        <ds-button
+          variant="fill"
+          tone="success"
+          text="Icon"
+          icon="fa-solid fa-check"
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="success"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="success"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="success"
+          icon="fa-solid fa-check"
+          icon-only
+          label="Done"
+        ></ds-button>
+
+        <span class="grid-label">Danger</span>
+        <ds-button variant="fill" tone="danger" text="Default"></ds-button>
+        <ds-button
+          variant="fill"
+          tone="danger"
+          text="Icon"
+          icon="fa-solid fa-trash"
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="danger"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="danger"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="danger"
+          icon="fa-solid fa-trash"
+          icon-only
+          label="Delete"
+        ></ds-button>
+
+        <span class="grid-label">Neutral</span>
+        <ds-button variant="fill" tone="neutral" text="Default"></ds-button>
+        <ds-button
+          variant="fill"
+          tone="neutral"
+          text="Icon"
+          icon="fa-solid fa-gear"
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="neutral"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="neutral"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="fill"
+          tone="neutral"
+          icon="fa-solid fa-gear"
+          icon-only
+          label="Settings"
+        ></ds-button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Soft</h3>
+      <div class="grid">
+        <span class="grid-label">Primary</span>
+        <ds-button variant="soft" tone="primary" text="Default"></ds-button>
+        <ds-button
+          variant="soft"
+          tone="primary"
+          text="Icon"
+          icon="fa-solid fa-star"
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="primary"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="primary"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="primary"
+          icon="fa-solid fa-plus"
+          icon-only
+          label="Add"
+        ></ds-button>
+
+        <span class="grid-label">Pulse</span>
+        <ds-button variant="soft" tone="pulse" text="Default"></ds-button>
+        <ds-button
+          variant="soft"
+          tone="pulse"
+          text="Icon"
+          icon="fa-solid fa-bolt"
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="pulse"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="pulse"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="pulse"
+          icon="fa-solid fa-bolt"
+          icon-only
+          label="Flash"
+        ></ds-button>
+
+        <span class="grid-label">Success</span>
+        <ds-button variant="soft" tone="success" text="Default"></ds-button>
+        <ds-button
+          variant="soft"
+          tone="success"
+          text="Icon"
+          icon="fa-solid fa-check"
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="success"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="success"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="success"
+          icon="fa-solid fa-check"
+          icon-only
+          label="Done"
+        ></ds-button>
+
+        <span class="grid-label">Danger</span>
+        <ds-button variant="soft" tone="danger" text="Default"></ds-button>
+        <ds-button
+          variant="soft"
+          tone="danger"
+          text="Icon"
+          icon="fa-solid fa-trash"
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="danger"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="danger"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="danger"
+          icon="fa-solid fa-trash"
+          icon-only
+          label="Delete"
+        ></ds-button>
+
+        <span class="grid-label">Neutral</span>
+        <ds-button variant="soft" tone="neutral" text="Default"></ds-button>
+        <ds-button
+          variant="soft"
+          tone="neutral"
+          text="Icon"
+          icon="fa-solid fa-gear"
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="neutral"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="neutral"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="soft"
+          tone="neutral"
+          icon="fa-solid fa-gear"
+          icon-only
+          label="Settings"
+        ></ds-button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Outline</h3>
+      <div class="grid">
+        <span class="grid-label">Primary</span>
+        <ds-button variant="outline" tone="primary" text="Default"></ds-button>
+        <ds-button
+          variant="outline"
+          tone="primary"
+          text="Icon"
+          icon="fa-solid fa-star"
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="primary"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="primary"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="primary"
+          icon="fa-solid fa-plus"
+          icon-only
+          label="Add"
+        ></ds-button>
+
+        <span class="grid-label">Pulse</span>
+        <ds-button variant="outline" tone="pulse" text="Default"></ds-button>
+        <ds-button
+          variant="outline"
+          tone="pulse"
+          text="Icon"
+          icon="fa-solid fa-bolt"
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="pulse"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="pulse"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="pulse"
+          icon="fa-solid fa-bolt"
+          icon-only
+          label="Flash"
+        ></ds-button>
+
+        <span class="grid-label">Success</span>
+        <ds-button variant="outline" tone="success" text="Default"></ds-button>
+        <ds-button
+          variant="outline"
+          tone="success"
+          text="Icon"
+          icon="fa-solid fa-check"
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="success"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="success"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="success"
+          icon="fa-solid fa-check"
+          icon-only
+          label="Done"
+        ></ds-button>
+
+        <span class="grid-label">Danger</span>
+        <ds-button variant="outline" tone="danger" text="Default"></ds-button>
+        <ds-button
+          variant="outline"
+          tone="danger"
+          text="Icon"
+          icon="fa-solid fa-trash"
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="danger"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="danger"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="danger"
+          icon="fa-solid fa-trash"
+          icon-only
+          label="Delete"
+        ></ds-button>
+
+        <span class="grid-label">Neutral</span>
+        <ds-button variant="outline" tone="neutral" text="Default"></ds-button>
+        <ds-button
           variant="outline"
           tone="neutral"
-          size="small"
-          icon="fa-solid fa-circle-half-stroke"
-        >
-          Light theme
-        </ds-button>
+          text="Icon"
+          icon="fa-solid fa-gear"
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="neutral"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="neutral"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="outline"
+          tone="neutral"
+          icon="fa-solid fa-gear"
+          icon-only
+          label="Settings"
+        ></ds-button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Ghost</h3>
+      <div class="grid">
+        <span class="grid-label">Primary</span>
+        <ds-button variant="ghost" tone="primary" text="Default"></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="primary"
+          text="Icon"
+          icon="fa-solid fa-star"
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="primary"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="primary"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="primary"
+          icon="fa-solid fa-plus"
+          icon-only
+          label="Add"
+        ></ds-button>
+
+        <span class="grid-label">Pulse</span>
+        <ds-button variant="ghost" tone="pulse" text="Default"></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="pulse"
+          text="Icon"
+          icon="fa-solid fa-bolt"
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="pulse"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="pulse"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="pulse"
+          icon="fa-solid fa-bolt"
+          icon-only
+          label="Flash"
+        ></ds-button>
+
+        <span class="grid-label">Success</span>
+        <ds-button variant="ghost" tone="success" text="Default"></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="success"
+          text="Icon"
+          icon="fa-solid fa-check"
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="success"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="success"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="success"
+          icon="fa-solid fa-check"
+          icon-only
+          label="Done"
+        ></ds-button>
+
+        <span class="grid-label">Danger</span>
+        <ds-button variant="ghost" tone="danger" text="Default"></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="danger"
+          text="Icon"
+          icon="fa-solid fa-bolt"
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="danger"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="danger"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="danger"
+          icon="fa-solid fa-trash"
+          icon-only
+          label="Delete"
+        ></ds-button>
+
+        <span class="grid-label">Neutral</span>
+        <ds-button variant="ghost" tone="neutral" text="Default"></ds-button>
         <ds-button
           variant="ghost"
           tone="neutral"
-          size="small"
-          icon="fa-brands fa-github"
-          href="#api"
-        >
-          API
-        </ds-button>
+          text="Icon"
+          icon="fa-solid fa-gear"
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="neutral"
+          text="Disabled"
+          disabled
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="neutral"
+          text="Loading"
+          loading
+        ></ds-button>
+        <ds-button
+          variant="ghost"
+          tone="neutral"
+          icon="fa-solid fa-gear"
+          icon-only
+          label="Settings"
+        ></ds-button>
       </div>
-    </header>
+    </div>
 
-    <main class="wrap" id="content">
-      <!-- ================================================================== -->
-      <section id="overview">
-        <h2>Overview</h2>
-        <p class="lede">
-          One element, four independent axes — <strong>variant</strong> (how much ink),
-          <strong>tone</strong> (what it means), <strong>size</strong> and
-          <strong>shape</strong> — plus the interaction states. Everything below is the
-          same component; nothing is restyled by forking it.
-        </p>
+    <!-- ═══════════════════════════════════════════════════════════
+         SIZES
+    ════════════════════════════════════════════════════════════ -->
+    <h2>Sizes</h2>
+    <div class="section">
+      <div class="row">
+        <ds-button size="small" tone="primary" text="Small"></ds-button>
+        <ds-button size="medium" tone="primary" text="Medium"></ds-button>
+        <ds-button size="large" tone="primary" text="Large"></ds-button>
+      </div>
+      <h3>With Icons</h3>
+      <div class="row">
+        <ds-button
+          size="small"
+          tone="pulse"
+          text="Small"
+          icon="fa-solid fa-star"
+        ></ds-button>
+        <ds-button
+          size="medium"
+          tone="pulse"
+          text="Medium"
+          icon="fa-solid fa-star"
+        ></ds-button>
+        <ds-button
+          size="large"
+          tone="pulse"
+          text="Large"
+          icon="fa-solid fa-star"
+        ></ds-button>
+      </div>
+      <h3>Icon Only</h3>
+      <div class="row">
+        <ds-button
+          size="small"
+          tone="danger"
+          icon="fa-solid fa-trash"
+          icon-only
+          label="Delete"
+        ></ds-button>
+        <ds-button
+          size="medium"
+          tone="danger"
+          icon="fa-solid fa-trash"
+          icon-only
+          label="Delete"
+        ></ds-button>
+        <ds-button
+          size="large"
+          tone="danger"
+          icon="fa-solid fa-trash"
+          icon-only
+          label="Delete"
+        ></ds-button>
+      </div>
+    </div>
 
-        <div class="card">
-          <div class="snippet">
-            <div>
-              <pre><code>&lt;ds-button
-  variant="fill"
-  tone="primary"
-  size="medium"
-  shape="rounded"
-  icon="fa-solid fa-circle-plus"
-  caret
-&gt;Text&lt;/ds-button&gt;</code></pre>
-            </div>
-            <div class="snippet__preview">
-              <ds-button icon="fa-solid fa-circle-plus" caret>Text</ds-button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- ═══════════════════════════════════════════════════════════
+         SHAPES
+    ════════════════════════════════════════════════════════════ -->
+    <h2>Shapes</h2>
+    <div class="section">
+      <div class="row">
+        <ds-button shape="square" tone="primary" text="Square"></ds-button>
+        <ds-button shape="rounded" tone="primary" text="Rounded"></ds-button>
+        <ds-button shape="pill" tone="primary" text="Pill"></ds-button>
+        <ds-button
+          shape="circle"
+          tone="primary"
+          icon="fa-solid fa-plus"
+          icon-only
+          label="Add"
+        ></ds-button>
+      </div>
+      <h3>All shapes × Outline</h3>
+      <div class="row">
+        <ds-button
+          shape="square"
+          variant="outline"
+          tone="pulse"
+          text="Square"
+        ></ds-button>
+        <ds-button
+          shape="rounded"
+          variant="outline"
+          tone="pulse"
+          text="Rounded"
+        ></ds-button>
+        <ds-button
+          shape="pill"
+          variant="outline"
+          tone="pulse"
+          text="Pill"
+        ></ds-button>
+        <ds-button
+          shape="circle"
+          variant="outline"
+          tone="pulse"
+          icon="fa-solid fa-bolt"
+          icon-only
+          label="Flash"
+        ></ds-button>
+      </div>
+    </div>
 
-      <!-- ================================================================== -->
-      <section id="matrix">
-        <h2>Every tone against every state</h2>
-        <p class="lede">
-          The reference matrix. Change the controls to walk through all
-          size / variant / shape / content combinations — the four tables below
-          re-render for the selection, covering the full product of the API.
-        </p>
-        <demo-matrix></demo-matrix>
-      </section>
+    <!-- ═══════════════════════════════════════════════════════════
+         ICONS & ADORNMENTS
+    ════════════════════════════════════════════════════════════ -->
+    <h2>Icons &amp; Adornments</h2>
+    <div class="section">
+      <h3>Leading icon</h3>
+      <div class="row">
+        <ds-button
+          icon="fa-solid fa-download"
+          tone="primary"
+          text="Download"
+        ></ds-button>
+        <ds-button
+          icon="fa-solid fa-cloud-arrow-up"
+          tone="success"
+          text="Upload"
+        ></ds-button>
+        <ds-button
+          icon="fa-solid fa-magnifying-glass"
+          tone="neutral"
+          variant="outline"
+          text="Search"
+        ></ds-button>
+      </div>
+      <h3>Trailing icon</h3>
+      <div class="row">
+        <ds-button
+          trailing-icon="fa-solid fa-arrow-right"
+          tone="primary"
+          text="Next"
+        ></ds-button>
+        <ds-button
+          trailing-icon="fa-solid fa-external-link"
+          tone="neutral"
+          variant="ghost"
+          text="Open"
+        ></ds-button>
+      </div>
+      <h3>Caret (dropdown)</h3>
+      <div class="row">
+        <ds-button caret tone="primary" text="Options"></ds-button>
+        <ds-button
+          caret
+          tone="neutral"
+          variant="outline"
+          text="Menu"
+        ></ds-button>
+        <ds-button
+          caret
+          tone="success"
+          variant="soft"
+          text="Actions"
+        ></ds-button>
+      </div>
+    </div>
 
-      <!-- ================================================================== -->
-      <section id="variants">
-        <h2>Variant</h2>
-        <p class="lede">
-          Emphasis, from loudest to quietest. Because variant and tone are separate
-          axes, any tone renders at any emphasis.
-        </p>
+    <!-- ═══════════════════════════════════════════════════════════
+         LINKS
+    ════════════════════════════════════════════════════════════ -->
+    <h2>Link Buttons</h2>
+    <div class="section">
+      <div class="row">
+        <ds-button
+          href="https://github.com"
+          target="_blank"
+          tone="neutral"
+          variant="outline"
+          icon="fa-brands fa-github"
+          text="GitHub"
+        ></ds-button>
+        <ds-button
+          href="https://google.com"
+          target="_blank"
+          tone="primary"
+          text="Google"
+        ></ds-button>
+        <ds-button
+          href="#"
+          tone="danger"
+          variant="ghost"
+          text="Disabled link"
+          disabled
+        ></ds-button>
+      </div>
+    </div>
 
-        <div class="card stack">
-          <div class="specimen">
-            <span class="specimen__label">fill — primary action</span>
-            <div class="row">
-              <ds-button variant="fill" tone="primary" icon="fa-solid fa-circle-plus">Primary</ds-button>
-              <ds-button variant="fill" tone="pulse" icon="fa-solid fa-bolt">Pulse</ds-button>
-              <ds-button variant="fill" tone="success" icon="fa-solid fa-check">Success</ds-button>
-              <ds-button variant="fill" tone="danger" icon="fa-solid fa-trash">Danger</ds-button>
-              <ds-button variant="fill" tone="neutral" icon="fa-solid fa-ellipsis">Neutral</ds-button>
-            </div>
-          </div>
+    <!-- ═══════════════════════════════════════════════════════════
+         EVENT HANDLING
+    ════════════════════════════════════════════════════════════ -->
+    <h2>Event Handling</h2>
+    <div class="section">
+      <div class="row">
+        <ds-button
+          onclick="console.log(123)"
+          id="click-btn"
+          tone="pulse"
+          icon="fa-solid fa-bolt"
+          text="Click me"
+        ></ds-button>
+        <ds-button
+          id="loading-btn"
+          tone="success"
+          icon="fa-solid fa-save"
+          text="Save (async)"
+          extra-class="harsh"
+        ></ds-button>
+      </div>
+      <p class="event-log" id="event-log">Click a button to see events fire.</p>
+    </div>
 
-          <div class="specimen">
-            <span class="specimen__label">soft — secondary action</span>
-            <div class="row">
-              <ds-button variant="soft" tone="primary" icon="fa-solid fa-circle-plus">Primary</ds-button>
-              <ds-button variant="soft" tone="pulse" icon="fa-solid fa-bolt">Pulse</ds-button>
-              <ds-button variant="soft" tone="success" icon="fa-solid fa-check">Success</ds-button>
-              <ds-button variant="soft" tone="danger" icon="fa-solid fa-trash">Danger</ds-button>
-              <ds-button variant="soft" tone="neutral" icon="fa-solid fa-ellipsis">Neutral</ds-button>
-            </div>
-          </div>
+    <script type="module">
+      const log = document.getElementById("event-log");
 
-          <div class="specimen">
-            <span class="specimen__label">outline — bounded, low emphasis</span>
-            <div class="row">
-              <ds-button variant="outline" tone="primary" icon="fa-solid fa-circle-plus">Primary</ds-button>
-              <ds-button variant="outline" tone="pulse" icon="fa-solid fa-bolt">Pulse</ds-button>
-              <ds-button variant="outline" tone="success" icon="fa-solid fa-check">Success</ds-button>
-              <ds-button variant="outline" tone="danger" icon="fa-solid fa-trash">Danger</ds-button>
-              <ds-button variant="outline" tone="neutral" icon="fa-solid fa-ellipsis">Neutral</ds-button>
-            </div>
-          </div>
+      // Simple click counter
+      const clickBtn = document.getElementById("click-btn");
+      let count = 0;
+      clickBtn.addEventListener("click", () => {
+        count++;
+        log.textContent = `click fired ${count} time${count > 1 ? "s" : ""}`;
+      });
 
-          <div class="specimen">
-            <span class="specimen__label">ghost — quietest, for dense UI</span>
-            <div class="row">
-              <ds-button variant="ghost" tone="primary" icon="fa-solid fa-circle-plus">Primary</ds-button>
-              <ds-button variant="ghost" tone="pulse" icon="fa-solid fa-bolt">Pulse</ds-button>
-              <ds-button variant="ghost" tone="success" icon="fa-solid fa-check">Success</ds-button>
-              <ds-button variant="ghost" tone="danger" icon="fa-solid fa-trash">Danger</ds-button>
-              <ds-button variant="ghost" tone="neutral" icon="fa-solid fa-ellipsis">Neutral</ds-button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="sizes">
-        <h2>Size</h2>
-        <p class="lede">
-          Metrics only — a size never changes colour. Values are in
-          <code>rem</code>, so buttons scale with the user's root font size instead
-          of ignoring it.
-        </p>
-
-        <div class="card stack">
-          <div class="specimen">
-            <span class="specimen__label">with label</span>
-            <div class="row">
-              <ds-button size="small" icon="fa-solid fa-circle-plus" caret>Small</ds-button>
-              <ds-button size="medium" icon="fa-solid fa-circle-plus" caret>Medium</ds-button>
-              <ds-button size="large" icon="fa-solid fa-circle-plus" caret>Large</ds-button>
-            </div>
-          </div>
-          <div class="specimen">
-            <span class="specimen__label">icon only</span>
-            <div class="row">
-              <ds-button size="small" icon="fa-solid fa-plus" label="Add item"></ds-button>
-              <ds-button size="medium" icon="fa-solid fa-plus" label="Add item"></ds-button>
-              <ds-button size="large" icon="fa-solid fa-plus" label="Add item"></ds-button>
-              <ds-button size="small" shape="circle" icon="fa-solid fa-plus" label="Add item"></ds-button>
-              <ds-button size="medium" shape="circle" icon="fa-solid fa-plus" label="Add item"></ds-button>
-              <ds-button size="large" shape="circle" icon="fa-solid fa-plus" label="Add item"></ds-button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="shapes">
-        <h2>Shape</h2>
-        <p class="lede">
-          Corner treatment only. <code>circle</code> additionally locks the control to
-          a 1:1 ratio, which is what makes an icon-only button round rather than oval.
-        </p>
-
-        <div class="card stack">
-          <div class="specimen">
-            <span class="specimen__label">with label</span>
-            <div class="row">
-              <ds-button shape="square" icon="fa-solid fa-circle-plus">square</ds-button>
-              <ds-button shape="rounded" icon="fa-solid fa-circle-plus">rounded</ds-button>
-              <ds-button shape="pill" icon="fa-solid fa-circle-plus">pill</ds-button>
-            </div>
-          </div>
-          <div class="specimen">
-            <span class="specimen__label">icon only</span>
-            <div class="row">
-              <ds-button shape="square" icon="fa-solid fa-plus" label="Add"></ds-button>
-              <ds-button shape="rounded" icon="fa-solid fa-plus" label="Add"></ds-button>
-              <ds-button shape="pill" icon="fa-solid fa-plus" label="Add"></ds-button>
-              <ds-button shape="circle" icon="fa-solid fa-plus" label="Add"></ds-button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="content">
-        <h2>Content</h2>
-        <p class="lede">
-          Icons come either from the <code>icon</code> / <code>trailing-icon</code>
-          attributes (Font Awesome classes, rendered inside the shadow root) or from
-          the <code>prefix</code> / <code>suffix</code> slots when you need to pass
-          your own markup.
-        </p>
-
-        <div class="card stack">
-          <div class="specimen">
-            <span class="specimen__label">arrangements</span>
-            <div class="row">
-              <ds-button>Label only</ds-button>
-              <ds-button icon="fa-solid fa-cloud-arrow-up">Leading icon</ds-button>
-              <ds-button trailing-icon="fa-solid fa-arrow-right">Trailing icon</ds-button>
-              <ds-button icon="fa-solid fa-circle-plus" caret>With caret</ds-button>
-              <ds-button icon="fa-solid fa-gear" label="Settings"></ds-button>
-            </div>
-          </div>
-
-          <div class="specimen">
-            <span class="specimen__label">slotted content — any markup you like</span>
-            <div class="row">
-              <ds-button variant="outline" tone="neutral">
-                <svg slot="prefix" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                  <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2" />
-                </svg>
-                Slotted SVG
-              </ds-button>
-              <ds-button variant="soft" tone="success">
-                Counter
-                <span
-                  slot="suffix"
-                  style="
-                    display: inline-grid;
-                    place-items: center;
-                    min-width: 1.35em;
-                    padding: 0 0.35em;
-                    border-radius: 999px;
-                    background: currentColor;
-                    font-size: 0.75em;
-                  "
-                  ><span style="color: var(--ds-surface-raised)">12</span></span
-                >
-              </ds-button>
-            </div>
-          </div>
-
-          <div class="specimen">
-            <span class="specimen__label">full width</span>
-            <ds-button full-width icon="fa-solid fa-right-to-bracket">Continue</ds-button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="states">
-        <h2>State</h2>
-        <p class="lede">
-          <code>hover</code>, <code>active</code> and <code>focus-visible</code> are
-          driven by the platform. <code>disabled</code> and <code>loading</code> are
-          properties — and they differ deliberately: a disabled button leaves the tab
-          order, a loading one keeps focus so a keyboard user is not dropped
-          mid-interaction.
-        </p>
-
-        <div class="card stack">
-          <div class="specimen">
-            <span class="specimen__label">interactive — hover, click and tab through these</span>
-            <div class="row">
-              <ds-button icon="fa-solid fa-circle-plus">Default</ds-button>
-              <ds-button disabled icon="fa-solid fa-circle-plus">Disabled</ds-button>
-              <ds-button loading icon="fa-solid fa-circle-plus">Loading</ds-button>
-              <ds-button variant="outline" disabled icon="fa-solid fa-circle-plus">Disabled</ds-button>
-              <ds-button variant="soft" loading icon="fa-solid fa-circle-plus">Loading</ds-button>
-              <ds-button shape="circle" loading icon="fa-solid fa-plus" label="Adding"></ds-button>
-            </div>
-          </div>
-
-          <div class="specimen">
-            <span class="specimen__label">async — click to run a real pending cycle</span>
-            <div class="row">
-              <ds-button id="async-demo" tone="success" icon="fa-solid fa-cloud-arrow-up">
-                Save changes
-              </ds-button>
-            </div>
-            <p class="log" id="async-log" role="status"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="theming">
-        <h2>Theming from the outside</h2>
-        <p class="lede">
-          The requirement that shaped this component's CSS: restyling it must never
-          mean editing it. Every value the shadow root paints with comes from a
-          <code>--ds-button-*</code> custom property, so overrides apply globally, to
-          a subtree, or to one instance — and inherit straight through the shadow
-          boundary.
-        </p>
-
-        <h3>1. Set one colour, get a whole coherent set</h3>
-        <div class="card">
-          <div class="snippet">
-            <pre><code>/* hover, press, focus ring and border are
-   derived from this with color-mix() */
-ds-button.brand {
-  --ds-button-bg: #6d28d9;
-  --ds-button-fg: #ffffff;
-}</code></pre>
-            <div class="snippet__preview">
-              <ds-button
-                style="--ds-button-bg: #6d28d9; --ds-button-fg: #ffffff"
-                icon="fa-solid fa-wand-magic-sparkles"
-                >Hover me</ds-button
-              >
-              <ds-button
-                style="--ds-button-bg: #b45309; --ds-button-fg: #ffffff"
-                icon="fa-solid fa-fire"
-                >And me</ds-button
-              >
-            </div>
-          </div>
-          <p class="note">
-            <strong>Why this matters:</strong> the component never stores a hard-coded
-            hover colour. It computes one from whatever background it is given, so a
-            consumer supplying a brand colour gets correct states for free.
-          </p>
-        </div>
-
-        <h3>2. Re-theme a whole subtree by redefining system tokens</h3>
-        <div class="card">
-          <div class="snippet">
-            <pre><code>/* no button-level overrides at all —
-   just repoint the tone */
-.panel--brand {
-  --ds-color-primary: #6d28d9;
-  --ds-color-primary-contrast: #fff;
-}</code></pre>
-            <div class="panel panel--brand">
-              <div class="row">
-                <ds-button icon="fa-solid fa-star">Fill</ds-button>
-                <ds-button variant="soft" icon="fa-solid fa-star">Soft</ds-button>
-                <ds-button variant="outline" icon="fa-solid fa-star">Outline</ds-button>
-                <ds-button variant="ghost" icon="fa-solid fa-star">Ghost</ds-button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <h3>3. Reshape it entirely — type, radius, metrics, motion</h3>
-        <div class="card stack">
-          <div class="panel panel--terminal">
-            <div class="row">
-              <ds-button icon="fa-solid fa-terminal">./deploy</ds-button>
-              <ds-button variant="outline" icon="fa-solid fa-rotate">retry</ds-button>
-              <ds-button variant="ghost" icon="fa-solid fa-xmark">abort</ds-button>
-            </div>
-          </div>
-          <div class="panel panel--soft-ui">
-            <div class="row">
-              <ds-button icon="fa-solid fa-play">Play</ds-button>
-              <ds-button variant="soft" tone="neutral" icon="fa-solid fa-heart">Like</ds-button>
-              <ds-button shape="circle" icon="fa-solid fa-forward" label="Next"></ds-button>
-            </div>
-          </div>
-          <pre><code>.panel--terminal {
-  --ds-button-font-family: ui-monospace, Menlo, monospace;
-  --ds-button-font-weight: 400;
-  --ds-button-radius: 0px;
-  --ds-button-letter-spacing: 0.08em;
-  --ds-color-primary: #14f195;
-  --ds-color-primary-contrast: #04140c;
-}</code></pre>
-        </div>
-
-        <h3>4. Reach past the tokens with <code>::part()</code></h3>
-        <div class="card">
-          <div class="snippet">
-            <pre><code>/* for anything the token API
-   deliberately does not cover */
-ds-button.gradient::part(base) {
-  background-image:
-    linear-gradient(135deg, #f472b6, #8b5cf6);
-  border: none;
-}</code></pre>
-            <div class="snippet__preview">
-              <ds-button class="gradient" icon="fa-solid fa-palette">Gradient</ds-button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="playground">
-        <h2>Playground</h2>
-        <p class="lede">
-          Every property, live, with the markup it produces.
-        </p>
-        <demo-playground></demo-playground>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="patterns">
-        <h2>Patterns</h2>
-        <p class="lede">
-          The behaviours a button in a real application has to get right.
-        </p>
-
-        <div class="card stack">
-          <div class="specimen">
-            <span class="specimen__label">
-              form participation — submit and reset reach the light-DOM &lt;form&gt;
-            </span>
-            <form class="demo-form" id="demo-form">
-              <label
-                >Name
-                <input type="text" name="name" value="Ada" required />
-              </label>
-              <ds-button type="submit" icon="fa-solid fa-paper-plane">Submit</ds-button>
-              <ds-button type="reset" variant="outline" tone="neutral">Reset</ds-button>
-            </form>
-            <p class="log" id="form-log" role="status"></p>
-          </div>
-
-          <div class="specimen">
-            <span class="specimen__label">inside a disabled fieldset — nothing extra required</span>
-            <fieldset
-              disabled
-              style="border: 1px dashed var(--ds-border-subtle); border-radius: 8px; padding: 1rem"
-            >
-              <legend style="font-size: 0.8rem; color: var(--ds-on-surface-muted)">
-                &lt;fieldset disabled&gt;
-              </legend>
-              <div class="row">
-                <ds-button icon="fa-solid fa-lock">Inherited disabled</ds-button>
-                <ds-button variant="outline">Also disabled</ds-button>
-              </div>
-            </fieldset>
-          </div>
-
-          <div class="specimen">
-            <span class="specimen__label">links — same styling, correct semantics</span>
-            <div class="row">
-              <ds-button href="#overview" icon="fa-solid fa-arrow-up">Back to top</ds-button>
-              <ds-button
-                href="https://lit.dev"
-                target="_blank"
-                variant="outline"
-                trailing-icon="fa-solid fa-arrow-up-right-from-square"
-                >Open lit.dev</ds-button
-              >
-              <ds-button href="#" disabled variant="ghost">Disabled link</ds-button>
-            </div>
-          </div>
-
-          <div class="specimen">
-            <span class="specimen__label">toggle button — aria-pressed</span>
-            <div class="row">
-              <!-- pressed="false" is declarative: a toggle that starts off. Omitting
-                   the attribute entirely would mean "not a toggle at all". -->
-              <ds-button
-                id="toggle-demo"
-                variant="outline"
-                tone="neutral"
-                icon="fa-regular fa-bookmark"
-                pressed="false"
-              >
-                Bookmark
-              </ds-button>
-            </div>
-            <p class="log" id="toggle-log" role="status"></p>
-          </div>
-
-          <div class="specimen">
-            <span class="specimen__label">icon-only toolbar</span>
-            <div class="toolbar" role="toolbar" aria-label="Text formatting">
-              <ds-button variant="ghost" tone="neutral" size="small" icon="fa-solid fa-bold" label="Bold"></ds-button>
-              <ds-button variant="ghost" tone="neutral" size="small" icon="fa-solid fa-italic" label="Italic"></ds-button>
-              <ds-button variant="ghost" tone="neutral" size="small" icon="fa-solid fa-underline" label="Underline"></ds-button>
-              <ds-button variant="ghost" tone="neutral" size="small" icon="fa-solid fa-link" label="Insert link"></ds-button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="accessibility">
-        <h2>Accessibility</h2>
-        <p class="lede">
-          What the component guarantees, and what it asks of you.
-        </p>
-
-        <div class="card">
-          <table class="api">
-            <tbody>
-              <tr>
-                <td><strong>Real semantics</strong></td>
-                <td>
-                  Renders a native <code>&lt;button&gt;</code> — or
-                  <code>&lt;a&gt;</code> when given <code>href</code> — so Enter/Space,
-                  the accessibility tree and <code>click</code> behaviour are the
-                  platform's, not a re-implementation.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Focus</strong></td>
-                <td>
-                  A two-part <code>:focus-visible</code> indicator: an outer ring for
-                  contrast against the page plus the reference design's inner dashed
-                  keyline. Keyboard-only, so a mouse click stays clean.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Contrast</strong></td>
-                <td>
-                  All 160 tone × variant × state pairs across both themes meet
-                  WCAG&nbsp;2.1&nbsp;AA (4.5:1); the tightest measures 4.50:1.
-                  Verified against rendered pixels by
-                  <code>npm run check:contrast</code>, not by eye.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Icon-only naming</strong></td>
-                <td>
-                  <code>label</code> becomes <code>aria-label</code>. Omit it on an
-                  icon-only button and the component logs a development warning
-                  instead of shipping an unnamed control.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Loading</strong></td>
-                <td>
-                  Sets <code>aria-busy</code>, adds a visually hidden "Loading" label,
-                  blocks activation, and <em>keeps</em> focus.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Reduced motion</strong></td>
-                <td>
-                  <code>prefers-reduced-motion</code> collapses transitions, drops the
-                  press animation and slows the spinner.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Forced colours</strong></td>
-                <td>
-                  In Windows High Contrast the button defers to the system palette and
-                  maps disabled to <code>GrayText</code>.
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Zoom &amp; RTL</strong></td>
-                <td>
-                  <code>rem</code> metrics honour user font scaling; logical properties
-                  throughout mean the component mirrors correctly in RTL.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Right-to-left</h3>
-        <div class="card">
-          <div class="row" dir="rtl">
-            <ds-button icon="fa-solid fa-circle-plus" caret>إضافة عنصر</ds-button>
-            <ds-button variant="outline" trailing-icon="fa-solid fa-arrow-left">التالي</ds-button>
-            <ds-button variant="soft" tone="success" icon="fa-solid fa-check">حفظ</ds-button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================== -->
-      <section id="api">
-        <h2>API</h2>
-
-        <h3>Properties</h3>
-        <div class="card api__scroll">
-          <table class="api">
-            <thead>
-              <tr><th>Property</th><th>Attribute</th><th>Type</th><th>Default</th><th>Notes</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>variant</code></td><td><code>variant</code></td><td><code>fill | soft | outline | ghost</code></td><td><code>fill</code></td><td>Visual emphasis.</td></tr>
-              <tr><td><code>tone</code></td><td><code>tone</code></td><td><code>primary | pulse | success | danger | neutral</code></td><td><code>primary</code></td><td>Semantic intent.</td></tr>
-              <tr><td><code>size</code></td><td><code>size</code></td><td><code>small | medium | large</code></td><td><code>medium</code></td><td>Metrics only.</td></tr>
-              <tr><td><code>shape</code></td><td><code>shape</code></td><td><code>square | rounded | pill | circle</code></td><td><code>rounded</code></td><td><code>circle</code> forces 1:1.</td></tr>
-              <tr><td><code>disabled</code></td><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Leaves the tab order.</td></tr>
-              <tr><td><code>loading</code></td><td><code>loading</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Blocks activation, keeps focus.</td></tr>
-              <tr><td><code>loadingLabel</code></td><td><code>loading-label</code></td><td><code>string</code></td><td><code>"Loading"</code></td><td>Announced while busy.</td></tr>
-              <tr><td><code>icon</code></td><td><code>icon</code></td><td><code>string</code></td><td>—</td><td>Font Awesome classes.</td></tr>
-              <tr><td><code>trailingIcon</code></td><td><code>trailing-icon</code></td><td><code>string</code></td><td>—</td><td>Font Awesome classes.</td></tr>
-              <tr><td><code>caret</code></td><td><code>caret</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Dropdown affordance.</td></tr>
-              <tr><td><code>label</code></td><td><code>label</code></td><td><code>string</code></td><td>—</td><td>Accessible name; required when icon-only.</td></tr>
-              <tr><td><code>iconOnly</code></td><td><code>icon-only</code></td><td><code>boolean</code></td><td><em>inferred</em></td><td>Set automatically when the slot is empty.</td></tr>
-              <tr><td><code>fullWidth</code></td><td><code>full-width</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Fills its container.</td></tr>
-              <tr><td><code>type</code></td><td><code>type</code></td><td><code>button | submit | reset</code></td><td><code>button</code></td><td>Forwarded to the outer form.</td></tr>
-              <tr><td><code>href</code></td><td><code>href</code></td><td><code>string</code></td><td>—</td><td>Renders an <code>&lt;a&gt;</code>.</td></tr>
-              <tr><td><code>target</code> / <code>rel</code> / <code>download</code></td><td>same</td><td><code>string</code></td><td>—</td><td>Anchor attributes.</td></tr>
-              <tr><td><code>pressed</code></td><td><code>pressed</code></td><td><code>boolean | undefined</code></td><td>—</td><td>Sets <code>aria-pressed</code>. Tri-state: omit for a non-toggle, <code>pressed="false"</code> for a toggle that is off.</td></tr>
-              <tr><td><code>expanded</code></td><td><code>expanded</code></td><td><code>boolean | undefined</code></td><td>—</td><td>Sets <code>aria-expanded</code>. Tri-state; applies to link buttons too.</td></tr>
-              <tr><td><code>previewState</code></td><td><code>preview-state</code></td><td><code>hover | active | focus</code></td><td>—</td><td>Docs/testing only.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>Slots &amp; parts</h3>
-        <div class="card api__scroll">
-          <table class="api">
-            <thead><tr><th>Name</th><th>Kind</th><th>Purpose</th></tr></thead>
-            <tbody>
-              <tr><td><code>(default)</code></td><td>slot</td><td>The label.</td></tr>
-              <tr><td><code>prefix</code></td><td>slot</td><td>Leading adornment; overrides <code>icon</code>.</td></tr>
-              <tr><td><code>suffix</code></td><td>slot</td><td>Trailing adornment; overrides <code>trailing-icon</code>.</td></tr>
-              <tr><td><code>base</code></td><td>part</td><td>The inner <code>&lt;button&gt;</code>/<code>&lt;a&gt;</code>.</td></tr>
-              <tr><td><code>label</code></td><td>part</td><td>Label wrapper.</td></tr>
-              <tr><td><code>icon</code></td><td>part</td><td>Rendered icon element.</td></tr>
-              <tr><td><code>spinner</code></td><td>part</td><td>Loading indicator.</td></tr>
-              <tr><td><code>caret</code></td><td>part</td><td>Dropdown caret.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>CSS custom properties</h3>
-        <div class="card api__scroll">
-          <table class="api">
-            <thead><tr><th>Property</th><th>Default</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td><code>--ds-button-bg</code></td><td>tone key colour</td><td>Hover/press re-derive from it.</td></tr>
-              <tr><td><code>--ds-button-fg</code></td><td>tone contrast colour</td><td>Label colour.</td></tr>
-              <tr><td><code>--ds-button-border-color</code></td><td>varies by variant</td><td></td></tr>
-              <tr><td><code>--ds-button-bg-hover</code> / <code>-active</code></td><td><em>derived</em></td><td>Pin these to opt out of derivation.</td></tr>
-              <tr><td><code>--ds-button-hover-blend</code> / <code>-amount</code></td><td><code>#fff</code> / <code>12%</code></td><td>Tunes the derivation itself.</td></tr>
-              <tr><td><code>--ds-button-active-blend</code> / <code>-amount</code></td><td><code>#000</code> / <code>16%</code></td><td></td></tr>
-              <tr><td><code>--ds-button-tone-lift</code></td><td><code>48%</code></td><td>Shift making a tone legible as text.</td></tr>
-              <tr><td><code>--ds-button-radius</code></td><td>per shape</td><td>Overrides <code>shape</code>.</td></tr>
-              <tr><td><code>--ds-button-min-height</code></td><td>per size</td><td>Overrides <code>size</code>.</td></tr>
-              <tr><td><code>--ds-button-padding-inline</code></td><td>per size</td><td></td></tr>
-              <tr><td><code>--ds-button-font-family</code> / <code>-size</code> / <code>-weight</code></td><td>Gudea, per size, 700</td><td></td></tr>
-              <tr><td><code>--ds-button-icon-size</code> / <code>--ds-button-gap</code></td><td>per size</td><td></td></tr>
-              <tr><td><code>--ds-button-focus-ring-color</code> / <code>-width</code> / <code>-offset</code></td><td>lifted tone / 2px / 2px</td><td></td></tr>
-              <tr><td><code>--ds-button-focus-inset-color</code></td><td>label colour</td><td>The dashed keyline.</td></tr>
-              <tr><td><code>--ds-button-disabled-opacity</code></td><td><code>0.45</code></td><td></td></tr>
-              <tr><td><code>--ds-button-active-scale</code></td><td><code>0.97</code></td><td></td></tr>
-              <tr><td><code>--ds-button-shadow</code></td><td><code>none</code></td><td></td></tr>
-              <tr><td><code>--ds-button-duration</code> / <code>--ds-button-ease</code></td><td><code>140ms</code> / standard</td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
+      // Async loading demo
+      const loadBtn = document.getElementById("loading-btn");
+      loadBtn.addEventListener("click", () => {
+        if (loadBtn.loading) return;
+        loadBtn.loading = true;
+        log.textContent = "Saving…";
+        setTimeout(() => {
+          loadBtn.loading = false;
+          log.textContent = `Saved at ${new Date().toLocaleTimeString()}`;
+        }, 1500);
+      });
+      // const hoverBtn = document.querySelector(
+      //   'ds-button[ds-hover="handleHover"]',
+      // );
+      // hoverBtn.addEventListener("ds-hover", () => {
+      //   hoverBtn.text = "Hovered!";
+      // });
+      const handleHover = (e) => {
+        e.target.text = "Hovered!";
+      };
+      // console.log(hoverBtn);
+    </script>
   </body>
 </html>
