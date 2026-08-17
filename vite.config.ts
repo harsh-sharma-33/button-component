@@ -6,6 +6,9 @@ export default defineConfig({
     outDir: "dist/demo",
     target: "es2022",
     sourcemap: true,
+    rollupOptions: {
+      treeshake: false,
+    },
   },
   server: {
     open: true,
